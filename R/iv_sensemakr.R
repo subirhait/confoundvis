@@ -44,6 +44,11 @@
   qb <- 2 * p$rho * p$rf_se * p$fs_se * td^2 - 2 * p$rf * p$fs
   qc <- p$rf^2 - p$rf_se^2 * td^2
   dl <- qb^2 - 4 * qa * qc
+  # When the set is a single point (alpha = 1 at zero confounding) the
+  # discriminant is zero in exact arithmetic; rounding can make it slightly
+  # negative on some platforms. Treat such values as zero.
+  tiny <- 64 * .Machine$double.eps * pmax(qb^2, 4 * abs(qa * qc))
+  dl[dl < 0 & dl >= -tiny] <- 0
   lwr <- upr <- rep(NA_real_, length(td))
   lwr[qa <= 0] <- -Inf
   upr[qa < 0] <- Inf

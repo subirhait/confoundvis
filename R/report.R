@@ -115,9 +115,11 @@ robustness_points <- function(x, alpha = NULL) {
     th <- x$theta[i]
     # Direction of the original conclusion: from the stored threshold when
     # there is one (ITCV, Rosenbaum), otherwise from the starting value.
+    # First finite value: guards against a missing first point.
+    start <- th[is.finite(th)][1L]
     s0 <- if (!is.null(meta$threshold) && meta$threshold != null)
-      sign(meta$threshold - null) else sign(th[1L] - null)
-    if (s0 == 0) s0 <- 1
+      sign(meta$threshold - null) else sign(start - null)
+    if (is.na(s0) || s0 == 0) s0 <- 1
     lam_null <- .first_crossing(la, s0 * (th - null))
 
     rule <- NA_character_

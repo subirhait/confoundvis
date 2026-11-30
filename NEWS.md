@@ -1,3 +1,12 @@
+# confoundvis 0.4.2
+
+* `from_iv_sensemakr()` no longer returns a missing value at zero confounding
+  when rounding makes the discriminant of the Anderson-Rubin quadratic slightly
+  negative. This caused example and test failures on Linux ARM64. Results on
+  other platforms are unchanged.
+* `robustness_points()` takes the direction of the original conclusion from the
+  first finite value of the path.
+
 # confoundvis 0.4.1
 
 Version evaluated in the article submitted to BMC Medical Research

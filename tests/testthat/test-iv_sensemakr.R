@@ -66,3 +66,22 @@ test_that("IV surface, plots, report, and confoundvis()", {
   expect_equal(r2$table$lambda_sig, iv_fixture(0.10)$sensitivity_stats$iv$rv_qa,
                tolerance = 1e-5)
 })
+
+test_that("a discriminant that rounds below zero gives a point set, not NA", {
+  skip_if_not_installed("sensemakr")
+  # with these values (2 rf fs)^2 - 4 fs^2 rf^2 is slightly negative in
+  # floating point, as can happen on some platforms for real data
+  p <- list(rf = 0.1763611110765487, fs = 0.80944123508175836,
+            rf_se = 0.05, fs_se = 0.05, rho = 0.1, dof = 1000)
+  expect_lt((2 * p$rf * p$fs)^2 - 4 * p$fs^2 * p$rf^2, 0)
+  L <- confoundvis:::.iv_limits(p, 0, 0, alpha = 1)
+  expect_equal(L$lwr, p$rf / p$fs)
+  expect_equal(L$upr, p$rf / p$fs)
+})
+
+test_that("robustness_points() tolerates a missing first value", {
+  x <- new_confoundsens(lambda = c(0, 0.5, 1), theta = c(NA, 0.2, -0.1),
+                        meta = list(framework = "test", null = 0))
+  rp <- robustness_points(x)
+  expect_true(is.finite(rp$lambda_null))
+})

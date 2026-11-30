@@ -1,19 +1,16 @@
 ## Submission
 
-This is an update of confoundvis (0.3.0 on CRAN) to 0.4.0.
+This is an update of confoundvis (0.4.0 on CRAN) to 0.4.2.
 
-* Fixes a bug in which the significance level was ignored for paths with a
-  stored threshold (ITCV, RIR, Rosenbaum).
-* Adds confoundvis(), a one-call interface, and sens_profile().
-* Version 0.3.1 was prepared but not submitted; its changes are included.
-* Adds from_iv_sensemakr() (instrumental-variable sensitivity, imported from
-  'iv.sensemakr'), sens_dml() (omitted-variable-bias bounds for fits from
-  the 'DoubleML' package), and sens_risk_difference() (risk-difference
-  sensitivity for binary outcomes).
-
-New packages in Suggests: iv.sensemakr, DoubleML, mlr3, mlr3learners,
-data.table, lgr, marginaleffects. All examples and tests that use them are
-conditional on their being installed.
+* Fixes the example and test errors reported on the linux-arm64 additional
+  checks. At zero confounding the discriminant of the Anderson-Rubin
+  quadratic is zero in exact arithmetic; rounding on ARM64 made it slightly
+  negative, which gave a missing value. Values within rounding error of zero
+  are now treated as zero. A regression test reproduces the case on all
+  platforms.
+* sens_risk_difference(confounder_effect = "risk_difference") no longer
+  reports arm risks, which are not identified under that model (version
+  0.4.1, not submitted to CRAN; its changes are included).
 
 ## Test environments
 
@@ -30,5 +27,5 @@ conditional on their being installed.
 
 ## Reverse dependencies
 
-There are no reverse dependencies.
-
+causalfrag lists confoundvis in Suggests. No exported function was removed
+or changed in its arguments.
