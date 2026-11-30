@@ -19,11 +19,9 @@ This is an update of confoundvis (0.4.0 on CRAN) to 0.4.2.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-* The NOTE lists possibly misspelled words in DESCRIPTION: Chernozhukov,
-  Psaty, and Kronmal are author names in the references, and confounder is
-  a correct technical term.
+Checked on local Windows 11 (R 4.6.0) and win-builder (R-devel): Status OK.
 
 ## Reverse dependencies
 
