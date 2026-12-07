@@ -1,0 +1,3 @@
+"path","level","framework","source","parameter","summary_name","summary_value","theta_start","lambda_null","lambda_sig","sig_rule","alpha"
+"PLR","pooled","dml","DoubleML (formulas of Python doubleml)","cf_y = cf_d (equal confounding strength)","RVa (DoubleML)",0.0547796119352382,9086.50696816189,0.0730192830771173,0.0547796114266511,"normal CI",0.1
+"IRM","pooled","dml","DoubleML (formulas of Python doubleml)","cf_y = cf_d (equal confounding strength)","RVa (DoubleML)",0.045572379777928,8194.33196167973,0.0616241892546697,0.0455723797180131,"normal CI",0.1

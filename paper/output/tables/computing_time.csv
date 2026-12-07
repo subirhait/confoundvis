@@ -1,0 +1,14 @@
+"analysis","seconds"
+"RHC: sens_risk_difference (main)",1.43
+"RHC: risk-difference surface",6.64
+"RHC: confoundvis(lm)",0.4
+"RHC: confoundvis(glm)",0.92
+"RHC: E-value path",0
+"Darfur: confoundvis(lm)",2.81
+"Card: confoundvis(iv)",0
+"401(k): DoubleML PLR fit",64.07
+"401(k): DoubleML IRM fit",71.05
+"401(k): sens_dml PLR",0
+"401(k): sens_dml IRM",0.02
+"401(k): DML surface",3.2
+"Welders: confoundvis(pairs)",0

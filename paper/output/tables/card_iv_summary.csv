@@ -1,0 +1,2 @@
+"path","level","framework","source","parameter","summary_name","summary_value","theta_start","lambda_null","lambda_sig","sig_rule","alpha"
+"iv","pooled","iv","iv.sensemakr","Partial R2 of W with instrument and with Y(0) (equal)","RV (Anderson-Rubin)",0.00666640743859886,0.131503836244589,0.0416341829521639,0.00666639654523256,"adjusted confidence limit",0.05

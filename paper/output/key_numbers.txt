@@ -1,0 +1,15 @@
+confoundvis 0.4.3, R version 4.6.0 (2026-04-24 ucrt), 2026-12-06 18:47:47
+
+n = 5735; RHC = 2184; 30-day deaths = 1918 (33.4%); follow-up deaths = 64.9%
+Crude 30-day death: RHC 38.0%, no RHC 30.6%
+Standardized 30-day risks: 37.3% (RHC) vs 31.0% (no RHC)
+Risk difference 0.0630 (SE 0.0133; 95% CI 0.0370 to 0.0889); marginaleffects 0.0630 (SE 0.0133)
+Scenario p1 = 0.40, p0 = 0.20: OR 3.39 reaches the 0.02 threshold; OR 6.37 reaches zero
+Significance (alpha = 0.05) is lost at OR 2.86; the confidence limit reaches 0.02 at OR 1.62
+Strongest measured covariate (toward zero): cat1_COPD leaves RD 0.0580 (2x its log-OR: 0.0530)
+Linear probability coefficient 0.06347 (SE 0.01320)
+Logistic RIR: 3,381 cases (59.0% of the estimate)
+Risk ratio 1.203 (95% CI 1.115 to 1.299); E-value 1.698 (point), 1.472 (CI)
+Card IV: estimate 0.1315; RV 0.00667; XRV 0.000523
+401(k) PLR: 9087; RV 0.0730; RVa 0.0548 | IRM: 8194; RV 0.0616; RVa 0.0456
+Welders: sensitivity value Gamma 3.868

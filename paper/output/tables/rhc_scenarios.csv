@@ -1,0 +1,8 @@
+"p1","p0","target","confounder_effect","estimate","to_threshold","to_zero","sig_lost","ci_to_threshold","max_feasible"
+0.3,0.2,"ATE","odds_ratio",0.063,14.023,703.97,8.926,2.583,NA
+0.4,0.2,"ATE","odds_ratio",0.063,3.385,6.372,2.856,1.616,NA
+0.5,0.2,"ATE","odds_ratio",0.063,2.256,3.351,2.02,1.38,NA
+0.4,0.1,"ATE","odds_ratio",0.063,2.221,3.237,1.996,1.377,NA
+0.6,0.3,"ATE","odds_ratio",0.063,2.294,3.482,2.045,1.384,NA
+0.4,0.2,"ATT","odds_ratio",0.065,3.473,6.225,2.86,1.663,NA
+0.4,0.2,"ATE","risk_difference",0.063,0.215,0.315,0.185,0.085,0.556

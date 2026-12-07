@@ -1,0 +1,4 @@
+"path","level","framework","source","parameter","summary_name","summary_value","theta_start","lambda_null","lambda_sig","sig_rule","alpha"
+"partial_r2","pooled","partial_r2","lm","Confounder partial R2 with treatment and outcome","RV (point null)",0.0619003542858195,0.0634679537312833,0.0619003542858195,0.0371428483528825,"t, df = 5660",0.05
+"itcv","pooled","itcv","lm","Confounder impact k = r(D,U) x r(Y,U)","ITCV (conditional)",0.0387425991319119,0.0637798539655,0.0637798534223759,0.0387425989636247,"theta threshold",0.05
+"rir","pooled","rir","lm","Proportion of cases replaced with null-effect cases","RIR (cases)",3397,0.0634679537312833,1,0.592314063911385,"theta threshold",0.05

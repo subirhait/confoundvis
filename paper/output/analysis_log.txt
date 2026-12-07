@@ -1,0 +1,255 @@
+confoundvis 0.4.3 | run 2026-12-06 18:44:53 
+
+== 1. RHC and 30-day death ==
+  Rows aligned with Vanderbilt; ATbounds `survival` = 1 - Vanderbilt `death`.
+   n = 5735; RHC = 2184; 30-day deaths = 1918 (33.4%); follow-up deaths = 64.9% 
+   Crude 30-day death: RHC 38.0%, no RHC 30.6% 
+   Standardized 30-day risks: 37.3% (RHC) vs 31.0% (no RHC) 
+   Risk difference 0.0630 (SE 0.0133; 95% CI 0.0370 to 0.0889); marginaleffects 0.0630 (SE 0.0133) 
+   Scenario p1 = 0.40, p0 = 0.20: OR 3.39 reaches the 0.02 threshold; OR 6.37 reaches zero 
+   Significance (alpha = 0.05) is lost at OR 2.86; the confidence limit reaches 0.02 at OR 1.62 
+Sensitivity report (framework: risk_difference; source: glm)
+Treatment: RHC
+Standardized risks (ATE): 37.3% treated vs 31.0% untreated; risk difference 0.063 (SE
+  0.0133).
+Hypothetical binary confounder: prevalence 40.0% among the treated and 20.0% among the
+  untreated. A confounder-outcome odds ratio of 3.39 brings the risk difference to the
+  practical threshold 0.02. A confounder-outcome odds ratio of 6.37 brings the risk
+  difference to zero. Allowing for sampling error (alpha = 0.05), the confidence limit
+  nearest zero reaches the threshold at 1.62.
+The path shows the range across confounding scenarios, not sampling error; standard errors
+  are given for each scenario.
+Confounder strength (lambda): Odds ratio of U with the outcome (toward the null).
+Starting at 0.063, the adjusted risk difference reaches the null at lambda = 6.37;
+  significance (alpha = 0.05) is lost at lambda = 2.86.
+These values describe how strong an omitted confounder would need to be. They do not show
+  whether such a confounder exists, and they rest on the framework's own modelling
+  assumptions. Judge plausibility against substantive knowledge and, where available,
+  observed benchmarks.
+
+  Scenario table (strengths are odds ratios, or risk differences for the additive row):
+  p1  p0 target confounder_effect estimate to_threshold to_zero sig_lost ci_to_threshold max_feasible
+ 0.3 0.2    ATE        odds_ratio    0.063       14.023 703.970    8.926           2.583           NA
+ 0.4 0.2    ATE        odds_ratio    0.063        3.385   6.372    2.856           1.616           NA
+ 0.5 0.2    ATE        odds_ratio    0.063        2.256   3.351    2.020           1.380           NA
+ 0.4 0.1    ATE        odds_ratio    0.063        2.221   3.237    1.996           1.377           NA
+ 0.6 0.3    ATE        odds_ratio    0.063        2.294   3.482    2.045           1.384           NA
+ 0.4 0.2    ATT        odds_ratio    0.065        3.473   6.225    2.860           1.663           NA
+ 0.4 0.2    ATE   risk_difference    0.063        0.215   0.315    0.185           0.085        0.556
+
+  Calibration: risk difference left by a hidden confounder like each covariate
+         covariate prev_rhc prev_no_rhc adjusted_or toward_zero rd_if_hidden rd_if_hidden_2x
+         cat1_COPD    0.027       0.112       0.707        TRUE        0.058           0.053
+           transhx    0.150       0.094       1.299        TRUE        0.060           0.058
+  cat1_MOSF_Sepsis    0.321       0.148       1.100        TRUE        0.060           0.057
+           malighx    0.203       0.246       0.805        TRUE        0.061           0.060
+ ninsclas_Medicaid    0.088       0.128       0.802        TRUE        0.061           0.060
+               wt0    0.069       0.103       0.708        TRUE        0.061           0.059
+           psychhx    0.046       0.081       0.813        TRUE        0.062           0.061
+     ca_Metastatic    0.056       0.074       0.727        TRUE        0.062           0.061
+         gastr_Yes    0.192       0.147       1.162        TRUE        0.062           0.061
+        sex_Female    0.415       0.461       0.870        TRUE        0.062           0.061
+   Strongest measured covariate (toward zero): cat1_COPD leaves RD 0.0580 (2x its log-OR: 0.0530) 
+
+  -- Linear probability model: partial R2, ITCV, RIR --
+   Linear probability coefficient 0.06347 (SE 0.01320) 
+confoundvis: sensitivity to unmeasured confounding
+Treatment: RHC; estimate 0.06347
+
+       path       summary_name summary_value lambda_null lambda_sig alpha
+ partial_r2    RV (point null)     6.190e-02     0.06190    0.03714  0.05
+       itcv ITCV (conditional)     3.874e-02     0.06378    0.03874  0.05
+        rir        RIR (cases)     3.397e+03     1.00000    0.59230  0.05
+
+In plain language:
+- Partial R2: an omitted confounder explaining 6.2% of the residual
+  variance of both treatment and outcome would remove the estimate
+  (robustness value); 3.7% would make it nonsignificant.
+- ITCV: a confounder whose partial correlations with treatment and outcome
+  each reach about 0.197 (product 0.0387) would make the estimate
+  nonsignificant.
+- RIR: 59.2% of the estimate would have to be due to bias; 3,397 cases
+  would have to be replaced with cases with no effect.
+- Benchmark (ITCV): the strongest measured covariate is surv2md1 (0.00979
+  vs. threshold 0.0387); no measured covariate reaches the threshold.
+- Benchmark (partial R2): the strongest measured covariate is surv2md1
+  (0.00932 vs. threshold 0.0639); no measured covariate reaches the
+  threshold.
+- These numbers use different scales; do not compare or rank them. They
+  show how strong a confounder would need to be, not whether one exists.
+
+Plots: plot(x) draws the paths; plot(x, which = "benchmarks") the covariates;
+plot(x, which = "surface") the surface.
+
+  -- Logistic RIR (konfound) --
+confoundvis: sensitivity to unmeasured confounding
+Treatment: RHC; estimate 0.3621 (log-odds scale)
+
+            path                summary_name summary_value lambda_null lambda_sig alpha
+             rir                 RIR (cases)      3381.000       1.000     0.5896  0.05
+ risk_difference Strength to reach threshold         3.385       6.372     2.8560  0.05
+
+In plain language:
+- RIR: 59.0% of the estimate would have to be due to bias; 3,381 cases
+  would have to be replaced with cases with no effect.
+- Risk difference 0.063: with a binary confounder present in 40.0% of the
+  treated and 20.0% of the untreated, a odds ratio of 3.39 brings it to the
+  threshold 0.02, and a odds ratio of 6.37 brings it to zero.
+- These numbers use different scales; do not compare or rank them. They
+  show how strong a confounder would need to be, not whether one exists.
+
+Plots: plot(x) draws the paths.
+   Logistic RIR: 3,381 cases (59.0% of the estimate) 
+
+  -- Risk ratio and E-values (robust HC0 SE) --
+   Risk ratio 1.203 (95% CI 1.115 to 1.299); E-value 1.698 (point), 1.472 (CI) 
+
+== 2. Supporting examples ==
+
+  -- Darfur (linear model) --
+confoundvis: sensitivity to unmeasured confounding
+Treatment: directlyharmed; estimate 0.09732
+
+       path       summary_name summary_value lambda_null lambda_sig alpha
+ partial_r2    RV (point null)       0.13880      0.1388    0.07626  0.05
+       itcv ITCV (conditional)       0.08378      0.1479    0.08378  0.05
+        rir        RIR (cases)     677.00000      1.0000    0.53090  0.05
+
+In plain language:
+- Partial R2: an omitted confounder explaining 13.9% of the residual
+  variance of both treatment and outcome would remove the estimate
+  (robustness value); 7.6% would make it nonsignificant.
+- ITCV: a confounder whose partial correlations with treatment and outcome
+  each reach about 0.289 (product 0.0838) would make the estimate
+  nonsignificant.
+- RIR: 53.1% of the estimate would have to be due to bias; 677 cases would
+  have to be replaced with cases with no effect.
+- Benchmark (ITCV): the strongest measured covariate is female (0.0324 vs.
+  threshold 0.0838); no measured covariate reaches the threshold.
+- Benchmark (partial R2): the strongest measured covariate is village
+  (0.551 vs. threshold 0.15); 1 measured covariate reach the threshold.
+- These numbers use different scales; do not compare or rank them. They
+  show how strong a confounder would need to be, not whether one exists.
+
+Plots: plot(x) draws the paths; plot(x, which = "benchmarks") the covariates;
+plot(x, which = "surface") the surface.
+
+  -- Card (instrumental variables) --
+confoundvis: sensitivity to unmeasured confounding
+Treatment: card$educ; estimate 0.1315
+
+ path        summary_name summary_value lambda_null lambda_sig alpha
+   iv RV (Anderson-Rubin)      0.006666     0.04163   0.006666  0.05
+
+In plain language:
+- Instrumental variables (Anderson-Rubin): an omitted variable explaining
+  0.7% of the residual variance of both the instrument and the outcome
+  would make the estimate nonsignificant (robustness value); 4.2% would
+  move the bound on the estimate itself to the null.
+- This value shows how strong a confounder would need to be, not whether
+  one exists.
+
+Plots: plot(x) draws the paths; plot(x, which = "surface") the surface.
+   Card IV: estimate 0.1315; RV 0.00667; XRV 0.000523 
+
+  -- 401(k) (double machine learning) --
+<confoundvis_table>
+ path framework source                                 parameter                               
+ PLR  dml       DoubleML (formulas of Python doubleml) cf_y = cf_d (equal confounding strength)
+ IRM  dml       DoubleML (formulas of Python doubleml) cf_y = cf_d (equal confounding strength)
+ summary_name   summary_value theta_start lambda_null lambda_sig sig_rule  alpha
+ RVa (DoubleML) 0.05478       9087        0.07302     0.05478    normal CI 0.1  
+ RVa (DoubleML) 0.04557       8194        0.06162     0.04557    normal CI 0.1  
+
+Each row keeps its own sensitivity parameter (column `parameter`); lambda values are comparable only within a row.
+   401(k) PLR: 9087; RV 0.0730; RVa 0.0548 | IRM: 8194; RV 0.0616; RVa 0.0456 
+
+  -- Welders (matched pairs) --
+confoundvis: sensitivity to unmeasured confounding
+Matched pairs: 39
+
+      path              summary_name summary_value lambda_null lambda_sig alpha
+ rosenbaum Sensitivity value (Gamma)         3.868          11      3.868  0.05
+
+In plain language:
+- Rosenbaum: the result stays significant (one-sided alpha = 0.05) unless a
+  hidden factor could make one unit in a pair 3.87 times as likely as the
+  other, in odds, to be treated (Gamma).
+- This value shows how strong a confounder would need to be, not whether
+  one exists.
+
+Plots: plot(x) draws the paths; plot(x, which = "surface") the surface.
+   Welders: sensitivity value Gamma 3.868 
+
+== 3. Computing time (seconds) ==
+                         analysis seconds
+ RHC: sens_risk_difference (main)    1.43
+     RHC: risk-difference surface    6.64
+             RHC: confoundvis(lm)    0.40
+            RHC: confoundvis(glm)    0.92
+                RHC: E-value path    0.00
+          Darfur: confoundvis(lm)    2.81
+            Card: confoundvis(iv)    0.00
+         401(k): DoubleML PLR fit   64.07
+         401(k): DoubleML IRM fit   71.05
+             401(k): sens_dml PLR    0.00
+             401(k): sens_dml IRM    0.02
+              401(k): DML surface    3.20
+      Welders: confoundvis(pairs)    0.00
+
+Key numbers written to C:/Rpackgs/confoundvis_github/paper/output/key_numbers.txt 
+R version 4.6.0 (2026-04-24 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8  LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8 LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: America/Chicago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] mlr3_1.8.0         future_1.80.0      confoundvis_0.4.3  iv.sensemakr_0.1.0
+
+loaded via a namespace (and not attached):
+  [1] mathjaxr_2.0-0          RColorBrewer_1.1-3      rstudioapi_0.19.0       jsonlite_2.0.0         
+  [5] senstrat_1.0.3          magrittr_2.0.5          farver_2.1.2            nloptr_2.2.1           
+  [9] ragg_1.5.2              fs_2.1.0                vctrs_0.7.3             rhub_2.0.1             
+ [13] memoise_2.0.1           minqa_1.2.8             forcats_1.0.1           usethis_3.2.2          
+ [17] curl_8.1.0              broom_1.0.13            ppcor_1.1               parallelly_1.47.0      
+ [21] desc_1.4.3              pbkrtest_0.5.5          sandwich_3.1-3          httr2_1.3.0            
+ [25] palmerpenguins_0.1.1    mlr3tuning_1.7.0        zoo_1.8-15              cachem_1.1.0           
+ [29] uuid_1.2-2              lifecycle_1.0.5         pkgconfig_2.0.3         Matrix_1.7-5           
+ [33] R6_2.6.1                fastmap_1.2.0           rcmdcheck_1.4.0         rbibutils_2.4.1        
+ [37] digest_0.6.39           numDeriv_2016.8-1.1     furrr_0.4.0             rprojroot_2.1.1        
+ [41] mlr3misc_0.23.0         pkgload_1.5.3           textshaping_1.0.5       labeling_0.4.3         
+ [45] metadat_1.6-0           clusterGeneration_1.3.8 httr_1.4.9              compiler_4.6.0         
+ [49] withr_3.0.3             S7_1.0.0                backports_1.5.1         metafor_5.2-1          
+ [53] konfound_1.0.3          pkgbuild_1.4.8          BiasedUrn_2.0.12        MetaUtility_2.1.2      
+ [57] broom.mixed_0.2.9.7     MASS_7.3-65             rappdirs_0.3.4          sessioninfo_1.2.4      
+ [61] tools_4.6.0             pbivnorm_0.6.0          ranger_0.18.0           otel_0.2.0             
+ [65] future.apply_1.21.0     glue_1.8.1              quadprog_1.5-8          lgr_0.5.2              
+ [69] callr_3.8.0             nlme_3.1-169            grid_4.6.0              checkmate_2.3.4        
+ [73] generics_0.1.4          gtable_0.3.6            tidyr_1.3.2             data.table_1.18.6.1    
+ [77] sensitivitymult_1.0.2   ggrepel_0.9.8           pillar_1.11.1           stringr_1.6.0          
+ [81] DoubleML_1.0.2          bbotk_1.13.1            splines_4.6.0           dplyr_1.2.1            
+ [85] ATbounds_0.1.1          lattice_0.22-9          tidyselect_1.2.1        reformulas_0.4.4       
+ [89] readstata13_0.11.0      stats4_4.6.0            devtools_2.5.2          matrixStats_1.5.0      
+ [93] stringi_1.8.7           rematch_2.0.0           xopen_1.0.1             boot_1.3-32            
+ [97] sensitivity2x2xk_1.01   codetools_0.2-20        DOS2_0.5.2              sensemakr_0.1.6        
+[101] tibble_3.3.1            cli_3.6.6               systemfonts_1.3.2       Rdpack_2.6.6           
+[105] processx_3.9.0          lavaan_0.7-3            mlr3learners_0.16.0     Rcpp_1.1.1-1.1         
+[109] globals_0.20.0          EValue_4.1.4            sensitivitymv_1.4.4     parallel_4.6.0         
+[113] ellipsis_0.3.3          ggplot2_4.0.4           prettyunits_1.2.0       whoami_1.3.0           
+[117] moocore_0.3.2           marginaleffects_1.0.0   paradox_1.0.1           lme4_2.1-0             
+[121] listenv_1.1.0           mvtnorm_1.4-2           scales_1.4.0            insight_1.6.0          
+[125] purrr_1.2.2             crayon_1.5.3            rlang_1.3.0             mnormt_2.1.2           
+[129] mlr3measures_1.3.0     

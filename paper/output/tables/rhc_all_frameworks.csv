@@ -1,0 +1,6 @@
+"path","level","framework","source","parameter","summary_name","summary_value","theta_start","lambda_null","lambda_sig","sig_rule","alpha"
+"riskdiff","pooled","risk_difference","glm","Odds ratio of U with the outcome (toward the null)","Strength to reach threshold",3.38525956371201,0.0629581692826721,6.37209702536557,2.85641808739167,"normal CI",0.05
+"rir","pooled","rir","konfound","Proportion of cases replaced with null-effect cases","RIR (cases)",3381,0.362072769730449,1,0.589612726997482,"theta threshold",0.05
+"evalue","pooled","evalue","EValue","Confounder risk ratio with treatment and outcome","E-value (point)",1.69777268567502,0.185023496841131,1.69777268566583,1.47237722629491,"normal CI",0.05
+"partial_r2","pooled","partial_r2","lm","Confounder partial R2 with treatment and outcome","RV (point null)",0.0619003542858195,0.0634679537312833,0.0619003542858195,0.0371428483528825,"t, df = 5660",0.05
+"itcv","pooled","itcv","lm","Confounder impact k = r(D,U) x r(Y,U)","ITCV (conditional)",0.0387425991319119,0.0637798539655,0.0637798534223759,0.0387425989636247,"theta threshold",0.05

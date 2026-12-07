@@ -1,0 +1,2 @@
+"path","level","framework","source","parameter","summary_name","summary_value","theta_start","lambda_null","lambda_sig","sig_rule","alpha"
+"rosenbaum","pooled","rosenbaum","pairs","Gamma (odds of differential treatment assignment)","Sensitivity value (Gamma)",3.86760679941871,4.53537432337889,11,3.86760971810321,"theta threshold",0.05
