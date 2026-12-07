@@ -37,18 +37,23 @@
 # Limits of the bias-adjusted Anderson-Rubin confidence set at partial R2
 # values (r2zw, r2y0w) and level alpha. alpha = 1 gives the set of point
 # values compatible with the confounding (no sampling uncertainty).
+# When the set is a single point (alpha = 1 at zero confounding) the
+# discriminant is zero in exact arithmetic; rounding can make it slightly
+# negative or slightly positive, depending on the platform. Negative values
+# within rounding error of zero are treated as zero.
+.iv_clamp_disc <- function(dl, qa, qb, qc) {
+  tiny <- 64 * .Machine$double.eps * pmax(qb^2, 4 * abs(qa * qc))
+  dl[dl < 0 & dl >= -tiny] <- 0
+  dl
+}
+
 .iv_limits <- function(p, r2zw, r2y0w, alpha) {
   td <- sensemakr::adjusted_critical_value(r2dz.x = r2zw, r2yz.dx = r2y0w,
                                            dof = p$dof, alpha = alpha)
   qa <- p$fs^2 - p$fs_se^2 * td^2
   qb <- 2 * p$rho * p$rf_se * p$fs_se * td^2 - 2 * p$rf * p$fs
   qc <- p$rf^2 - p$rf_se^2 * td^2
-  dl <- qb^2 - 4 * qa * qc
-  # When the set is a single point (alpha = 1 at zero confounding) the
-  # discriminant is zero in exact arithmetic; rounding can make it slightly
-  # negative on some platforms. Treat such values as zero.
-  tiny <- 64 * .Machine$double.eps * pmax(qb^2, 4 * abs(qa * qc))
-  dl[dl < 0 & dl >= -tiny] <- 0
+  dl <- .iv_clamp_disc(qb^2 - 4 * qa * qc, qa, qb, qc)
   lwr <- upr <- rep(NA_real_, length(td))
   lwr[qa <= 0] <- -Inf
   upr[qa < 0] <- Inf

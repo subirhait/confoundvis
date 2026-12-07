@@ -67,16 +67,30 @@ test_that("IV surface, plots, report, and confoundvis()", {
                tolerance = 1e-5)
 })
 
-test_that("a discriminant that rounds below zero gives a point set, not NA", {
+test_that("small negative discriminants are clamped to zero", {
+  # platform-independent: the values are given directly, not computed
+  qa <- 0.65; qb <- -0.2855; qc <- 0.0311
+  scale <- max(qb^2, 4 * abs(qa * qc))
+  dl <- c(-1e-17, 0, 1e-17, -1e-3)
+  out <- confoundvis:::.iv_clamp_disc(dl, qa, qb, qc)
+  expect_identical(out[1], 0)
+  expect_identical(out[2], 0)
+  expect_identical(out[3], 1e-17)
+  expect_identical(out[4], -1e-3)
+  expect_true(64 * .Machine$double.eps * scale > 1e-17)
+})
+
+test_that("a single-point set gives the point estimate, not NA", {
   skip_if_not_installed("sensemakr")
-  # with these values (2 rf fs)^2 - 4 fs^2 rf^2 is slightly negative in
-  # floating point, as can happen on some platforms for real data
+  # with these values (2 rf fs)^2 - 4 fs^2 rf^2 is zero in exact arithmetic
+  # but rounds slightly below or above zero depending on the platform; the
+  # result must be the point estimate either way
   p <- list(rf = 0.1763611110765487, fs = 0.80944123508175836,
             rf_se = 0.05, fs_se = 0.05, rho = 0.1, dof = 1000)
-  expect_lt((2 * p$rf * p$fs)^2 - 4 * p$fs^2 * p$rf^2, 0)
   L <- confoundvis:::.iv_limits(p, 0, 0, alpha = 1)
-  expect_equal(L$lwr, p$rf / p$fs)
-  expect_equal(L$upr, p$rf / p$fs)
+  expect_false(anyNA(c(L$lwr, L$upr)))
+  expect_equal(L$lwr, p$rf / p$fs, tolerance = 1e-7)
+  expect_equal(L$upr, p$rf / p$fs, tolerance = 1e-7)
 })
 
 test_that("robustness_points() tolerates a missing first value", {

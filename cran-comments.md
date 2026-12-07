@@ -1,29 +1,33 @@
-## Submission
+## Update
 
-This is an update of confoundvis (0.4.0 on CRAN) to 0.4.2.
-
-* Fixes the example and test errors reported on the linux-arm64 additional
-  checks. At zero confounding the discriminant of the Anderson-Rubin
-  quadratic is zero in exact arithmetic; rounding on ARM64 made it slightly
-  negative, which gave a missing value. Values within rounding error of zero
-  are now treated as zero. A regression test reproduces the case on all
-  platforms.
-* sens_risk_difference(confounder_effect = "risk_difference") no longer
-  reports arm risks, which are not identified under that model (version
-  0.4.1, not submitted to CRAN; its changes are included).
+This is an update from 0.3.0 to 0.4.0. It follows 0.3.0 (published
+2026-12-04) closely because 0.3.0 had no vignette. This version adds two
+vignettes and four new tools for incomplete follow-up: a tipping-point
+sensitivity analysis (dp_sensitivity()), competing events in
+dp_initiation(), time to discontinuation (dp_discontinuation()), and
+inverse-probability weights for missing periods (dp_ipw()). Existing
+results are unchanged. See NEWS.md.
 
 ## Test environments
 
 * local Windows 11, R 4.6.0
-* win-builder (R-devel)
+* Ubuntu 24.04, R 4.3.3
+* win-builder, R-devel
+* R-hub (nold)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note
 
-Checked on local Windows 11 (R 4.6.0) and win-builder (R-devel): Status OK.
+* checking CRAN incoming feasibility ... NOTE
+  Possibly misspelled words in DESCRIPTION: Aalen, Johansen, Kaplan,
+  Ratitch, Strona, Wolfowitz, curveball, et, al.
+
+  These are author names, "et al.", and the name of a sampling method
+  (curveball trades) in method references, each given with its DOI where
+  one exists. They are spelled correctly.
 
 ## Reverse dependencies
 
-causalfrag lists confoundvis in Suggests. No exported function was removed
-or changed in its arguments.
+DecisionDrift (same maintainer) lists decisionpaths in Suggests only and
+does not call its functions.

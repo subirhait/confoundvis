@@ -1,3 +1,12 @@
+# confoundvis 0.4.3
+
+* Fixes a test failure on the CRAN no-long-double (noLD) check. The test
+  assumed that a discriminant of the Anderson-Rubin quadratic that is zero in
+  exact arithmetic rounds to a negative value; on that platform it rounds to
+  a small positive value. The test no longer assumes a rounding direction.
+* The rounding guard is now an internal helper, tested with fixed inputs.
+* No changes to exported functions or to the statistical methods.
+
 # confoundvis 0.4.2
 
 * `from_iv_sensemakr()` no longer returns a missing value at zero confounding
